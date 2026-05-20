@@ -3,9 +3,9 @@ const path = require('path');
 const admin = require('firebase-admin');
 
 const localCredentialFiles = {
-  production: 'sadaqaServiceAccountKey.json',
-  staging: 'sadaqaServiceAccountKey.staging.json',
-  development: 'sadaqa-app-dev-ab68db2e86ba.json',
+  production: 'service-account.production.local.json',
+  staging: 'service-account.staging.local.json',
+  development: 'service-account.development.local.json',
 };
 
 function getLocalCredentialPath() {

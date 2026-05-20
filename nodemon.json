@@ -17,7 +17,6 @@
     "*.local.json",
     "*ServiceAccount*.json",
     "*serviceAccount*.json",
-    "service-account*.json",
-    "sadaqa*.json"
+    "service-account*.json"
   ]
 }

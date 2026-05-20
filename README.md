@@ -20,16 +20,16 @@ This project is intentionally small. It is meant to run on your own machine, not
 
 3. Download a Firebase Admin SDK credentials JSON file from Firebase Console.
 
-4. Save it locally as `service-account.local.json` and set `FIREBASE_SERVICE_ACCOUNT_PATH`, or use one of the ignored legacy filenames:
+4. Save it locally using one of these ignored filenames, or set `FIREBASE_SERVICE_ACCOUNT_PATH` to another local JSON path:
 
-   - `sadaqa-app-dev-ab68db2e86ba.json` for development
-   - `sadaqaServiceAccountKey.staging.json` for staging
-   - `sadaqaServiceAccountKey.json` for production
+   - `service-account.development.local.json` for development
+   - `service-account.staging.local.json` for staging
+   - `service-account.production.local.json` for production
 
 5. Start the server:
 
    ```sh
-   FIREBASE_SERVICE_ACCOUNT_PATH=./service-account.local.json npm start
+   FIREBASE_SERVICE_ACCOUNT_PATH=./service-account.development.local.json npm start
    ```
 
 The server binds to `127.0.0.1` by default so it is reachable only from your local machine.
@@ -46,7 +46,7 @@ http://127.0.0.1:3000
 PORT=3000
 HOST=127.0.0.1
 NODE_ENV=development
-FIREBASE_SERVICE_ACCOUNT_PATH=./service-account.local.json
+FIREBASE_SERVICE_ACCOUNT_PATH=./service-account.development.local.json
 FIREBASE_SEND_TIMEOUT_MS=15000
 LOCAL_API_KEY=change-me
 ```
@@ -63,7 +63,7 @@ curl -X POST http://127.0.0.1:3000/send-notification \
     "token": "DEVICE_FCM_TOKEN",
     "title": "Test Notification",
     "body": "This is a local test notification.",
-    "pathName": "quickProjects",
+    "pathName": "exampleRoute",
     "projectId": "13"
   }'
 ```
@@ -73,7 +73,7 @@ Optional fields: `pathName`, `projectId`, `countryId`, `paymentId`, and `include
 ## CLI Example
 
 ```sh
-FIREBASE_SERVICE_ACCOUNT_PATH=./service-account.local.json \
+FIREBASE_SERVICE_ACCOUNT_PATH=./service-account.development.local.json \
 FCM_TOKEN=DEVICE_FCM_TOKEN \
 NOTIFICATION_TITLE="Test Notification" \
 NOTIFICATION_BODY="Sent from the local CLI" \
