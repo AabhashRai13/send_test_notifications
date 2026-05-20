@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notification Tester</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel form-panel" aria-labelledby="page-title">
+        <div class="header-row">
+          <div>
+            <p class="eyebrow">Local FCM Tester</p>
+            <h1 id="page-title">Notification Tester</h1>
+          </div>
+          <div class="status" id="serverStatus">Checking server</div>
+        </div>
+
+        <form id="notificationForm" autocomplete="off">
+          <label>
+            FCM token
+            <textarea id="token" name="token" rows="4" placeholder="Paste device FCM token" required></textarea>
+          </label>
+
+          <div class="grid two">
+            <label>
+              Title
+              <input id="title" name="title" value="Test Notification" required>
+            </label>
+
+            <label>
+              Body
+              <input id="body" name="body" value="This is a local test notification." required>
+            </label>
+          </div>
+
+          <div class="grid four">
+            <label>
+              Path name
+              <input id="pathName" name="pathName" placeholder="quickProjects">
+            </label>
+
+            <label>
+              Project ID
+              <input id="projectId" name="projectId" placeholder="59">
+            </label>
+
+            <label>
+              Country ID
+              <input id="countryId" name="countryId">
+            </label>
+
+            <label>
+              Payment ID
+              <input id="paymentId" name="paymentId">
+            </label>
+          </div>
+
+          <div class="options-row">
+            <label class="checkbox-label">
+              <input id="includeApns" name="includeApns" type="checkbox">
+              <span>Include APNS payload</span>
+            </label>
+
+            <label class="api-key">
+              API key
+              <input id="apiKey" name="apiKey" type="password" placeholder="Only if LOCAL_API_KEY is set">
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="sendButton" type="submit">Send notification</button>
+            <button id="clearButton" type="button" class="secondary">Clear response</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel response-panel" aria-labelledby="response-title">
+        <div class="header-row compact">
+          <div>
+            <p class="eyebrow">Firebase response</p>
+            <h2 id="response-title">Result</h2>
+          </div>
+          <div class="status idle" id="requestStatus">Idle</div>
+        </div>
+        <pre id="responseOutput">Submit a notification to see the response here.</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

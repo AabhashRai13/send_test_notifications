@@ -1,0 +1,36 @@
+{
+  "name": "send_test_notifications",
+  "version": "1.0.0",
+  "description": "Local-only Express tool for testing Firebase Cloud Messaging notifications.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "production": "FIREBASE_ENV=production node server.js",
+    "staging": "FIREBASE_ENV=staging node server.js",
+    "staging:3001": "PORT=3001 FIREBASE_ENV=staging node server.js",
+    "production:3001": "PORT=3001 FIREBASE_ENV=production node server.js",
+    "dev": "nodemon server.js",
+    "development": "FIREBASE_ENV=development nodemon server.js",
+    "check": "node --check server.js && node --check firebaseAdmin.js && node --check sendNotification.js && node --check routes/api.js && node --check controllers/apiController.js && node --check controllers/fromWhereController.js && node --check controllers/notificationController.js && node --check middleware/localApiKey.js && node --check services/notificationService.js && node --check config/loadEnv.js && node --check views/app.js"
+  },
+  "keywords": [
+    "firebase",
+    "fcm",
+    "notifications",
+    "express",
+    "local-development"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/send_test_notifications.git"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "firebase-admin": "^12.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

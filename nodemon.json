@@ -1,0 +1,23 @@
+{
+  "watch": [
+    "server.js",
+    "firebaseAdmin.js",
+    "config",
+    "controllers",
+    "middleware",
+    "models",
+    "routes",
+    "services",
+    "views"
+  ],
+  "ext": "js,json,html,css",
+  "ignore": [
+    "node_modules",
+    ".git",
+    "*.local.json",
+    "*ServiceAccount*.json",
+    "*serviceAccount*.json",
+    "service-account*.json",
+    "sadaqa*.json"
+  ]
+}
